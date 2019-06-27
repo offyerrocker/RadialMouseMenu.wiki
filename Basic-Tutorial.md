@@ -56,7 +56,7 @@ e. `body` (HUD Panel bitmap data: The "slice" image for this item. If this body'
 
 f. `text_panel` (HUD Panel text data: The display text panel for this item, which will show the string `text` as defined in part a. If this text_panel's data is not specified, it will use default appearance values.)
 
-g. `mouseover_text` (Boolean: whether or not to show the display text panel (part f.) or not. If `mouseover_text` is false or nil, the `text` (part a.) will only show when you mouse over the item in the menu.)
+g. `show_text` (Boolean: whether or not to show the display text panel (part f.) or not. If `show_text` is false or not specified, the `text` (part a.) will only show when you mouse over the item in the menu.)
 
 Here is an example of making two items, which will then be passed along when creating the menu object:
 
