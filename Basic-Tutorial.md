@@ -1,6 +1,6 @@
 # Basic Tutorial
 
-(Updated as of v0.8)
+(Updated as of v0.9)
 This page contains information that will tell you how to implement RadialMouseMenu into your mod.
 
 (It will help to have some Lua knowledge.)
@@ -54,7 +54,7 @@ d. `body` (HUD Panel bitmap data: The "slice" image for this item. If this body'
 
 Here is an example of making two items, which will then be passed along when creating the menu object:
 
-```
+```lua
 	local items = {
 		{
 			name = "Need Meds!", --the name of this item, as it will appear in the menu
@@ -114,7 +114,7 @@ RadialMouseMenu is set up to return input in two different, non-exclusive ways:
 a. Callbacks. (See Step 2, part b.) When your item is clicked, (if you have a `callback` function specified) this function will run. If you already have a function callback set up, or if these items have no numerical link (that is, their order in the circle is not related to their function at all) then you may want to use this `callback` method- however, this is only a minor case of code efficiency.
 
 Here is an example function matches the callback that was created in Step 2. 
-```
+```lua
 --this function plays the voiceline that is passed to it as an argument
 function VoiceCommandsMod:say_line(id)
     if Utils:IsInHeist() and Utils:IsInCustody() == false and Utils:IsInGameState() then 
@@ -125,14 +125,18 @@ end
 
 b. Hooks. When your item is clicked, it will call the BLT Hook with id `"radialmenu_selected_" .. name`, where `name` is the name that you assigned to your menu in Step 1, part a. You can use BLT's Hooks system to assign code to run when this Hook is called.
 
-Example b:
+Here is an example Hook function.
 ```lua
 Hooks:Add("radialmenu_selected_VoiceCommandsMenu","VCMenu_Selected",function(num)
     if num == 1 then 
         log("Aaaagh, I clicked item one! I need a medicbag!")
+    elseif num == 2 then 
+        log("I clicked item two! Anyone got some ammo?")
     end
 end)
 ```
 
-In this case, the number index of your item will be passed as an argument, so you may prefer to use this method if your items have a numerical link of some sort. However, like I said before, this is only a minor case of code efficiency, and in the end you can do whichever you like.
+In this case, the number index of your item will be passed as an argument, so you may prefer to use this method if your items have a numerical link of some sort. You may also prefer to use this method if you do not have a class or table for your mod set up, or your mod is a small one.
+
+However, like I said before, this is only a minor case of code efficiency, and in the end you can do whichever you like; determining which method is most efficient for your means is at your discretion.
 
