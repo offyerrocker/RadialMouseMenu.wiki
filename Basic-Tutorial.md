@@ -59,7 +59,7 @@ f. `text_panel` (HUD Panel text data: The display text panel for this item, whic
 Here is an example of making two items, which will then be passed along when creating the menu object:
 
 ```lua
-	local items = {
+	my_items = {
 		{
 			text = "Need Meds!", --the display text of this item, as it will appear in the menu
 			icon = { --this is data that will be converted into a bitmap object
@@ -101,7 +101,7 @@ Here is an example:
 
 ```lua
 
-	local params = {
+	params = {
 		name = "VoiceCommandsMenu",
 		radius = 200,
 		items = my_items --we'll use the items we created in Step 1 here
