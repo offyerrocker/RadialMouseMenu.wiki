@@ -44,20 +44,24 @@ The most important part of your menu object will be the choices in it, obviously
 
 An item contains several subparts:
 
-a. `stay_open` (Boolean: When this item is clicked: if `stay_open` is true, the menu does not close. Otherwise, if `stay_open` is false or not defined, the menu closes automatically when this item is clicked, allowing the user to click multiple items.)
+a. `text` (String: The string that will display when you mouse over this item in the menu)
 
-b. `callback` (Function: When this item is clicked, the function `callback` is run. Optional; you may also use the Hooks method if you prefer! See **Step 3.**)
+b. `stay_open` (Boolean: When this item is clicked: if `stay_open` is true, the menu does not close. Otherwise, if `stay_open` is false or not defined, the menu closes automatically when this item is clicked, allowing the user to click multiple items.)
 
-c. `icon` (HUD Panel bitmap data: The preview icon for this item. If this icon's data is not specified, it will be invisible.)
+c. `callback` (Function: When this item is clicked, the function `callback` is run. Optional; you may also use the Hooks method if you prefer! See **Step 3.**)
 
-d. `body` (HUD Panel bitmap data: The "slice" image for this item. If this body's data is not specified, it will be invisible.)
+d. `icon` (HUD Panel bitmap data: The preview icon for this item. If this icon's data is not specified, it will be invisible.)
+
+e. `body` (HUD Panel bitmap data: The "slice" image for this item. If this body's data is not specified, it will be invisible.)
+
+f. `text_panel` (HUD Panel text data: The display text panel for this item, which will show the string `text` as defined in part a. If this text_panel's data is not specified, it will use default appearance values.)
 
 Here is an example of making two items, which will then be passed along when creating the menu object:
 
 ```lua
 	local items = {
 		{
-			name = "Need Meds!", --the name of this item, as it will appear in the menu
+			text = "Need Meds!", --the display text of this item, as it will appear in the menu
 			icon = { --this is data that will be converted into a bitmap object
 				texture = tweak_data.hud_icons.equipment_doctor_bag.texture,--this is the image path for your icon
 				texture_rect = tweak_data.hud_icons.equipment_doctor_bag.texture_rect,--texture rects are only necessary if you are using an icon atlas type texture
@@ -71,7 +75,7 @@ Here is an example of making two items, which will then be passed along when cre
                         callback = callback(VoiceCommandsMod,VoiceCommandsMod,"say_line","g80x_plu") --this will use VoiceCommandsMod's voice-chat function to play the "I need a medbag!" voiceline
 		},
 		{ --the same, but for an ammo bag
-			name = "Need Ammo!",
+			text = "Need Ammo!",
 			icon = {
 				texture = tweak_data.hud_icons.equipment_ammo_bag.texture, 
 				texture_rect = tweak_data.hud_icons.equipment_ammo_bag.texture_rect,
