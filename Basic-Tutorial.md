@@ -3,7 +3,7 @@
 (Updated as of v0.8)
 This page contains information that will tell you how to implement RadialMouseMenu into your mod.
 
-(It will help to have some basic Lua knowledge.)
+(It will help to have some Lua knowledge.)
 
 Usage can basically be summarized into the following steps:
 
@@ -52,6 +52,41 @@ c. `icon` (HUD Panel bitmap data: The preview icon for this item. If this icon's
 
 d. `body` (HUD Panel bitmap data: The "slice" image for this item. If this body's data is not specified, it will be invisible.)
 
+Here is an example of making two items, which will then be passed along when creating the menu object:
+
+```
+	local items = {
+		{
+			name = "Need Meds!", --the name of this item, as it will appear in the menu
+			icon = { --this is data that will be converted into a bitmap object
+				texture = tweak_data.hud_icons.equipment_doctor_bag.texture,--this is the image path for your icon
+				texture_rect = tweak_data.hud_icons.equipment_doctor_bag.texture_rect,--texture rects are only necessary if you are using an icon atlas type texture
+				layer = 3,
+				w = 16,
+				h = 16,
+				alpha = 0.7,
+				color = Color(1,0.5,0)
+			},
+			stay_open = true, --the menu will not close when you click on this
+                        callback = callback(VoiceCommandsMod,VoiceCommandsMod,"say_line","g80x_plu") --this will use VoiceCommandsMod's voice-chat function to play the "I need a medbag!" voiceline
+		},
+		{ --the same, but for an ammo bag
+			name = "Need Ammo!",
+			icon = {
+				texture = tweak_data.hud_icons.equipment_ammo_bag.texture, 
+				texture_rect = tweak_data.hud_icons.equipment_ammo_bag.texture_rect,
+				layer = 3,
+				w = 16,
+				h = 16,
+				alpha = 0.7,
+				color = Color.yellow
+			},
+			stay_open = true,
+                        callback = callback(VoiceCommandsMod,VoiceCommandsMod,"say_line","g81x_plu")
+		}
+	}
+```
+
 
 ***
 
@@ -61,126 +96,14 @@ You have just learned the components that RadialMouseMenu can accept. All you ne
 Here is an example:
 
 ```lua
-	local items = {
-		{
-			name = "Hello", --the name of this item, as it will appear in the menu
-			icon = { --this is data that will be converted into a bitmap object
-				texture = tweak_data.hud_icons.pd2_talk.texture,
-				texture_rect = tweak_data.hud_icons.pd2_talk.texture_rect, --texture rects are only necessary if you are using an icon atlas type texture
-				layer = 3,
-				w = 16,
-				h = 16,
-				alpha = 0.7,
-				color = Color.green
-			},
-			stay_open = true, --the menu will not close when you click on this
-                        callback = callback(KineticHUD,KineticHUD,"play_criminal_sound","v56")
-		},
-		{
-			name = "Need Meds!",
-			icon = {
-				texture = tweak_data.hud_icons.equipment_doctor_bag.texture,
-				texture_rect = tweak_data.hud_icons.equipment_doctor_bag.texture_rect,
-				layer = 3,
-				w = 16,
-				h = 16,
-				alpha = 0.7,
-				color = Color(1,0.5,0)
-			},
-			stay_open = true,
-                        callback = callback(KineticHUD,KineticHUD,"play_criminal_sound","g80x_plu")
-		},
-		{
-			name = "Need Ammo!",
-			icon = {
-				texture = tweak_data.hud_icons.equipment_ammo_bag.texture,
-				texture_rect = tweak_data.hud_icons.equipment_ammo_bag.texture_rect,
-				layer = 3,
-				w = 16,
-				h = 16,
-				alpha = 0.7,
-				color = Color.yellow
-			},
-			stay_open = true,
-                        callback = callback(KineticHUD,KineticHUD,"play_criminal_sound","g81x_plu")
-		},
-		{
-			name = "Bain?!",
-			icon = {
-				texture = tweak_data.hud_icons.pd2_question.texture,
-				texture_rect = tweak_data.hud_icons.pd2_question.texture_rect,
-				layer = 3,
-				w = 16,
-				h = 16,
-				alpha = 0.7,
-				color = Color.green
-			},
-			stay_open = false,
-			callback = callback(KineticHUD,KineticHUD,"play_criminal_sound","v35")
-		},
-		{
-			name = "Oh shit!",
-			icon = {
-				texture = tweak_data.hud_icons.wp_scrubs.texture,
-				texture_rect = tweak_data.hud_icons.wp_scrubs.texture_rect,
-				layer = 3,
-				w = 16,
-				h = 16,
-				alpha = 0.7,
-				color = Color(0,1,1)
-			},
-			stay_open = false,
-                        callback = callback(KineticHUD,KineticHUD,"play","g60")
-		},
-		{
-			name = "ON THE GROUND!",
-			icon = {
-				texture = tweak_data.hud_icons.ai_stopped.texture,
-				texture_rect = tweak_data.hud_icons.ai_stopped.texture_rect,
-				layer = 3,
-				w = 16,
-				h = 16,
-				alpha = 0.7,
-				color = Color.blue
-			},
-			stay_open = true,
-                        callback = callback(KineticHUD,KineticHUD,"play","f02b_sin")
-		},
-		{
-			name = "Help!",
-			icon = {
-				texture = tweak_data.hud_icons.wp_revive.texture,
-				texture_rect = tweak_data.hud_icons.wp_revive.texture_rect,
-				layer = 3,
-				w = 16,
-				h = 16,
-				alpha = 0.7,
-				color = Color.purple
-			},
-			stay_open = true,
-                        callback = callback(KineticHUD,KineticHUD,"play","f11e_plu")
-		},
-		{
-			name = "Go Left!",
-			icon = {
-				texture = tweak_data.hud_icons.pd2_goto.texture,
-				texture_rect = tweak_data.hud_icons.pd2_goto.texture_rect,
-				layer = 3,
-				w = 16,
-				h = 16,
-				alpha = 0.7,
-				color = Color(0.9,0.1,0.1)
-			},
-			stay_open = true,
-                        callback = callback(KineticHUD,KineticHUD,"play","g03")
-		}
-	}
+
 	local params = {
 		name = "VoiceCommandsMenu",
 		radius = 200,
-		items = items
+		items = my_items --we'll use the items we created in Step 1 here
 	}
-        local foo = RadialMouseMenu:new(nil,params)
+
+        my_radial_menu = RadialMouseMenu:new(params)
 ```
 
 ***
@@ -190,13 +113,23 @@ RadialMouseMenu is set up to return input in two different, non-exclusive ways:
 
 a. Callbacks. (See Step 2, part b.) When your item is clicked, (if you have a `callback` function specified) this function will run. If you already have a function callback set up, or if these items have no numerical link (that is, their order in the circle is not related to their function at all) then you may want to use this `callback` method- however, this is only a minor case of code efficiency.
 
+Here is an example function matches the callback that was created in Step 2. 
+```
+--this function plays the voiceline that is passed to it as an argument
+function VoiceCommandsMod:say_line(id)
+    if Utils:IsInHeist() and Utils:IsInCustody() == false and Utils:IsInGameState() then 
+	managers.player:local_player():sound():say(id,true,true)
+    end
+end
+```
+
 b. Hooks. When your item is clicked, it will call the BLT Hook with id `"radialmenu_selected_" .. name`, where `name` is the name that you assigned to your menu in Step 1, part a. You can use BLT's Hooks system to assign code to run when this Hook is called.
 
-Example:
+Example b:
 ```lua
 Hooks:Add("radialmenu_selected_VoiceCommandsMenu","VCMenu_Selected",function(num)
     if num == 1 then 
-        log("I clicked item 1 and said 'hello!' ")
+        log("Aaaagh, I clicked item one! I need a medicbag!")
     end
 end)
 ```
