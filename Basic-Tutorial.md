@@ -60,20 +60,21 @@ You have just learned the components that RadialMouseMenu can accept. All you ne
 
 Here is an example:
 
-```
+```lua
 	local items = {
 		{
 			name = "Hello", --the name of this item, as it will appear in the menu
 			icon = { --this is data that will be converted into a bitmap object
-				texture = tweak_data.hud_icons.ai_stopped.texture,
-				texture_rect = tweak_data.hud_icons.ai_stopped.texture_rect,
+				texture = tweak_data.hud_icons.pd2_talk.texture,
+				texture_rect = tweak_data.hud_icons.pd2_talk.texture_rect, --texture rects are only necessary if you are using an icon atlas type texture
 				layer = 3,
 				w = 16,
 				h = 16,
 				alpha = 0.7,
 				color = Color.green
 			},
-			stay_open = true --the menu will not close when you click on this
+			stay_open = true, --the menu will not close when you click on this
+                        callback = callback(KineticHUD,KineticHUD,"play_criminal_sound","v56")
 		},
 		{
 			name = "Need Meds!",
@@ -87,7 +88,7 @@ Here is an example:
 				color = Color(1,0.5,0)
 			},
 			stay_open = true,
-                        callback = callback(VoiceCommands,VoiceCommands,"play","v35")
+                        callback = callback(KineticHUD,KineticHUD,"play_criminal_sound","g80x_plu")
 		},
 		{
 			name = "Need Ammo!",
@@ -100,13 +101,14 @@ Here is an example:
 				alpha = 0.7,
 				color = Color.yellow
 			},
-			stay_open = true
+			stay_open = true,
+                        callback = callback(KineticHUD,KineticHUD,"play_criminal_sound","g81x_plu")
 		},
 		{
-			name = "activate beast mode",
+			name = "Bain?!",
 			icon = {
-				texture = tweak_data.hud_icons.equipment_trip_mine.texture,
-				texture_rect = tweak_data.hud_icons.equipment_trip_mine.texture_rect,
+				texture = tweak_data.hud_icons.pd2_question.texture,
+				texture_rect = tweak_data.hud_icons.pd2_question.texture_rect,
 				layer = 3,
 				w = 16,
 				h = 16,
@@ -114,10 +116,10 @@ Here is an example:
 				color = Color.green
 			},
 			stay_open = false,
-			callback = callback(Console,Console,"cmd_say","beast mode is active now thx")
+			callback = callback(KineticHUD,KineticHUD,"play_criminal_sound","v35")
 		},
 		{
-			name = "put on a shirt",
+			name = "Oh shit!",
 			icon = {
 				texture = tweak_data.hud_icons.wp_scrubs.texture,
 				texture_rect = tweak_data.hud_icons.wp_scrubs.texture_rect,
@@ -128,13 +130,13 @@ Here is an example:
 				color = Color(0,1,1)
 			},
 			stay_open = false,
-			callback = callback(Console,Console,"cmd_say","sun's out guns out bro")
+                        callback = callback(KineticHUD,KineticHUD,"play","g60")
 		},
 		{
-			name = "use drill",
+			name = "ON THE GROUND!",
 			icon = {
-				texture = tweak_data.hud_icons.pd2_drill.texture,
-				texture_rect = tweak_data.hud_icons.pd2_drill.texture_rect,
+				texture = tweak_data.hud_icons.ai_stopped.texture,
+				texture_rect = tweak_data.hud_icons.ai_stopped.texture_rect,
 				layer = 3,
 				w = 16,
 				h = 16,
@@ -142,13 +144,13 @@ Here is an example:
 				color = Color.blue
 			},
 			stay_open = true,
-			callback = callback(Console,Console,"cmd_say","broke-dick piece of shit drill")
+                        callback = callback(KineticHUD,KineticHUD,"play","f02b_sin")
 		},
 		{
-			name = "use ladder",
+			name = "Help!",
 			icon = {
-				texture = tweak_data.hud_icons.pd2_ladder.texture,
-				texture_rect = tweak_data.hud_icons.pd2_ladder.texture_rect,
+				texture = tweak_data.hud_icons.wp_revive.texture,
+				texture_rect = tweak_data.hud_icons.wp_revive.texture_rect,
 				layer = 3,
 				w = 16,
 				h = 16,
@@ -156,13 +158,13 @@ Here is an example:
 				color = Color.purple
 			},
 			stay_open = true,
-			callback = callback(Console,Console,"cmd_say","ladder? i 'ardly even know 'er!")
+                        callback = callback(KineticHUD,KineticHUD,"play","f11e_plu")
 		},
 		{
-			name = "drink soda",
+			name = "Go Left!",
 			icon = {
-				texture = tweak_data.hud_icons.equipment_soda.texture,
-				texture_rect = tweak_data.hud_icons.equipment_soda.texture_rect,
+				texture = tweak_data.hud_icons.pd2_goto.texture,
+				texture_rect = tweak_data.hud_icons.pd2_goto.texture_rect,
 				layer = 3,
 				w = 16,
 				h = 16,
@@ -170,7 +172,7 @@ Here is an example:
 				color = Color(0.9,0.1,0.1)
 			},
 			stay_open = true,
-			callback = callback(Console,Console,"cmd_say","refreshing!")
+                        callback = callback(KineticHUD,KineticHUD,"play","g03")
 		}
 	}
 	local params = {
@@ -188,4 +190,16 @@ RadialMouseMenu is set up to return input in two different, non-exclusive ways:
 
 a. Callbacks. (See Step 2, part b.) When your item is clicked, (if you have a `callback` function specified) this function will run. If you already have a function callback set up, or if these items have no numerical link (that is, their order in the circle is not related to their function at all) then you may want to use this `callback` method- however, this is only a minor case of code efficiency.
 
-b. Hooks. When your item is clicked, it will call the Hook with id `"radialmenu_selected_" .. name`, where `name` is the name that you assigned to your menu in Step 1, part a. In this case, the number index of your item will be passed as an argument, so you may prefer to use this method if your items have a numerical link of some sort. However, like I said before, this is only a minor case of code efficiency, and in the end you can do whichever you like.
+b. Hooks. When your item is clicked, it will call the BLT Hook with id `"radialmenu_selected_" .. name`, where `name` is the name that you assigned to your menu in Step 1, part a. You can use BLT's Hooks system to assign code to run when this Hook is called.
+
+Example:
+```lua
+Hooks:Add("radialmenu_selected_VoiceCommandsMenu","VCMenu_Selected",function(num)
+    if num == 1 then 
+        log("I clicked item 1 and said 'hello!' ")
+    end
+end)
+```
+
+In this case, the number index of your item will be passed as an argument, so you may prefer to use this method if your items have a numerical link of some sort. However, like I said before, this is only a minor case of code efficiency, and in the end you can do whichever you like.
+
