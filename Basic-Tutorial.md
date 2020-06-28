@@ -112,6 +112,28 @@ Here is an example:
         my_radial_menu = RadialMouseMenu:new(params)
 ```
 
+However: RadialMouseMenu depends on `managers.gui_data` to be instantiated in order to actually create your menu object. (This happens naturally during game loading; you do not need to instantiate `managers.gui_data` yourself- you only need to wait.) As a result, if you attempt to create a new menu object with `RadialMouseMenu:new()` before the game is fully loaded, your menu will be queued for creation. This is the reasoning behind the second argument to new().
+
+The example in the codeblock above assumes that your menu creation will always take place after the game is done loading, such that your menu object's creation will never even need to be queued. Here is an example of an implementation of creating your menu object where your menu object's creation from new() may take place before game loading is complete: 
+
+```lua
+        function MyModGlobal:SetMyRadialMenu(menu) --"setter" function
+                my_radial_menu = menu
+        end
+
+	params = {
+		name = "VoiceCommandsMenu",
+		radius = 200,
+		items = my_items --we'll use the items we created in Step 1 here
+	}
+
+        my_radial_menu = RadialMouseMenu:new(params,callback(MyModGlobal,MyModGlobal,"SetMyRadialMenu"))
+```
+In this second example, `my_radial_menu` is set twice - once in the callback setter function, and once directly using the result of `RadialMouseMenu:new()` as the new value of `my_radial_menu`. 
+In the event that `managers.gui_data` is not instantiated at the time that `RadialMouseMenu:new()` is called, new() will first return nil, and the second argument will be executed (if it is a `function` type object) upon the game's eventual loading. For this reason, in this case, your keybind to activate your radial menu should include a sanity check to ensure that your radial menu exists before attempting to call any methods on it such as Toggle().
+
+You may decide to use either of the implementation styles shown in the above two examples; choose wisely according to your own mod's implementation and load order.
+
 ***
 
 ## Step 3: Receiving input from your RadialMouseMenu object
