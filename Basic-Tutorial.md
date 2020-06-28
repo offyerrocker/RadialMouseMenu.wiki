@@ -1,6 +1,6 @@
 # Basic Tutorial
 
-(Updated as of v0.9)
+(Updated as of v1.0)
 This page contains information that will tell you how to implement RadialMouseMenu into your mod.
 
 (It will help to have some Lua knowledge.)
@@ -130,7 +130,7 @@ The example in the codeblock above assumes that your menu creation will always t
         my_radial_menu = RadialMouseMenu:new(params,callback(MyModGlobal,MyModGlobal,"SetMyRadialMenu"))
 ```
 In this second example, `my_radial_menu` is set twice - once in the callback setter function, and once directly using the result of `RadialMouseMenu:new()` as the new value of `my_radial_menu`. 
-In the event that `managers.gui_data` is not instantiated at the time that `RadialMouseMenu:new()` is called, new() will first return nil, and the second argument will be executed (if it is a `function` type object) upon the game's eventual loading. For this reason, in this case, your keybind to activate your radial menu should include a sanity check to ensure that your radial menu exists before attempting to call any methods on it such as Toggle().
+In the event that `managers.gui_data` is not instantiated at the time that `RadialMouseMenu:new()` is called, new() will first return nil, and the second argument will be executed (if it is a `function` type object) upon the game's eventual loading. For this reason, in this case, your keybind to activate your radial menu should include a sanity check to ensure that your radial menu exists (is not `nil`) before attempting to call any methods on it such as Toggle(), or else you may encounter a crash.
 
 You may decide to use either of the implementation styles shown in the above two examples; choose wisely according to your own mod's implementation and load order.
 
