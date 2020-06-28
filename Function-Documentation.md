@@ -50,9 +50,9 @@ local params = {
 	radius = 200,
 	items = items
 }
-myNewRMenu = RadialMouseMenu:new(nil,params)
+myNewRMenu = RadialMouseMenu:new(params)
 ```
-Please refer to [Usage] for a detailed explanation and example.
+Please refer to [Usage] for a detailed explanation and example, or refer to [Basic Tutorial] for an example of using the callback parameter in case of delayed menu creation.
 
 ## Show()
 `RadialMouseMenu:Show()`
