@@ -1,7 +1,7 @@
 ## Functions
 
 ### new()
-`RadialMouseMenu:new(base,params)`
+`RadialMouseMenu:new(params,callback)`
 
 Used to create a new RadialMouseMenu object. 
 
@@ -9,9 +9,9 @@ new() takes constructor arguments, which are fed to init(). In other words, you 
 
 Multiple RadialMouseMenu objects can be created with this method, and are stored and controlled separately, as separate instances; however, due to the nature of the control/input scheme, only one should ever be active (visible + interact-able) at any given time.
 
-Argument `base`: Optional argument, type `Panel`. Refers to the panel which RadialMouseMenu objects are parented to. If nil, uses RadialMouseMenu class's personal fullscreen workspace, which is distinct from all other HUD workspaces. 
-
 Argument `params`: type table. Describes parameters with which to construct this RadialMouseMenu object. 
+
+Argument `callback`: type function. Used as a "setter"- in case of delayed menu creation, this callback function is called when the menu is successfully completed. 
 
 Example:
 ```
