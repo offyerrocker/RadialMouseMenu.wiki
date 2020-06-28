@@ -52,7 +52,7 @@ local params = {
 }
 myNewRMenu = RadialMouseMenu:new(params)
 ```
-Please refer to [Usage] for a detailed explanation and example, or refer to [Basic Tutorial] for an example of using the callback parameter in case of delayed menu creation.
+Please refer to [Basic Tutorial] for an example and explanation of using the callback parameter in case of delayed menu creation.
 
 ## Show()
 `RadialMouseMenu:Show()`
