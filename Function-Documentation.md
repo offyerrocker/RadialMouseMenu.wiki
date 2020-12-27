@@ -82,9 +82,9 @@ Used to determine whether or not the calling RadialMouseMenu object is currently
 
 ## add_item(data,skip_refresh)
 
-#### Argument `data`: type table. See [Usage] for a more detailed example.
+#### Argument `data`: type table. See [[Basic Tutorial]](https://github.com/offyerrocker/RadialMouseMenu/wiki/Basic-Tutorial) for a more detailed example.
 
-`add_item()` is used to create one selectable option for your RadialMouseMenu object. 
+Used to create an individual selectable option for your RadialMouseMenu object. 
 As items in RadialMouseMenu use several Panel type UI objects, it is recommended to use this if you want greater control over what is displayed for your menu, and how it is displayed (eg. any uncommon panel options such as render templates, or even simple things like color).
 Please note that `name`, `x`, and `y` values are calculated independently by RadialMouseMenu, so you should not bother adding them for individual elements inside your item, other than your item's main name itself.
 
@@ -94,7 +94,7 @@ If false or nil, the menu's items will be refreshed again via populate_items(). 
 
 ## create_item(data,skip_refresh)
 
-#### Argument `data`: type table. See [Usage] for a more detailed example.
+#### Argument `data`: type table. See [[Basic Tutorial]](https://github.com/offyerrocker/RadialMouseMenu/wiki/Basic-Tutorial) for a more detailed example.
 
 Where `add_item()` is used for the thorough and absolute description of an item, `create_item()` should be used when you want an item with mostly default values (size, width, alpha, layer), but with some custom values of your own. 
 
