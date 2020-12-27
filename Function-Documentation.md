@@ -1,7 +1,6 @@
 ## Functions
 
-### new()
-`RadialMouseMenu:new(params,callback)`
+### new(params,callback)
 
 Used to create a new RadialMouseMenu object. 
 
@@ -9,9 +8,11 @@ new() takes constructor arguments, which are fed to init(). In other words, you 
 
 Multiple RadialMouseMenu objects can be created with this method, and are stored and controlled separately, as separate instances; however, due to the nature of the control/input scheme, only one should ever be active (visible + interact-able) at any given time.
 
-Argument `params`: type table. Describes parameters with which to construct this RadialMouseMenu object. 
+#### Argument `params`: type table.
+Describes parameters with which to construct this RadialMouseMenu object. 
 
-Argument `callback`: type function. Used as a "setter"- in case of delayed menu creation, this callback function is called when the menu is successfully completed. 
+#### Argument `callback`: type function.
+Used as a "setter"- in case of delayed menu creation, this callback function is called when the menu is successfully completed. 
 
 Example:
 ```
@@ -55,44 +56,45 @@ myNewRMenu = RadialMouseMenu:new(params)
 Please refer to the [[Basic Tutorial]](https://github.com/offyerrocker/RadialMouseMenu/wiki/Basic-Tutorial) for an example and explanation of using the callback parameter in case of delayed menu creation.
 
 ## Show()
-`RadialMouseMenu:Show()`
 
 Activates and visually displays the calling RadialMouseMenu object.
 This will lock mouse and keyboard input until this menu object is closed. (The notable exception is that BLT Keybinds will continue to run, as they operate on a different level from the rest of the game's input.)
 
 ## Hide()
-`RadialMouseMenu:Hide()`
 
 De-activates and visually hides the calling RadialMouseMenu object.
 This will release mouse and keyboard input. 
 `Hide()` is called by default when any item in the RadialMouseMenu object is clicked on, unless that item has the value `stays_open` set to `true`.
 
-## Toggle()
-`RadialMouseMenu:Toggle(state)`
+## Toggle(state)
 
-argument `state`: type boolean. If `state` is nil, then the menu's visibility is inverted.
+#### Argument `state`: type boolean.
+
+If `state` is nil, then the menu's visibility is inverted.
 If `state` is not nil, the menu's visibility is set to that value.
 
 Either way, `Show()` or `Hide()` is called accordingly.
 
 ## active()
-`RadialMouseMenu:active()`
 
 Returns boolean: `_active`
 Used to determine whether or not the calling RadialMouseMenu object is currently visible and intercepting keyboard/mouse input. 
 
-## add_item(data)
-`RadialMouseObject:add_item(data)`
+## add_item(data,skip_refresh)
 
-Argument `data`: type table. See [Usage] for a more detailed example.
+#### Argument `data`: type table. See [Usage] for a more detailed example.
+
 `add_item()` is used to create one selectable option for your RadialMouseMenu object. 
 As items in RadialMouseMenu use several Panel type UI objects, it is recommended to use this if you want greater control over what is displayed for your menu, and how it is displayed (eg. any uncommon panel options such as render templates, or even simple things like color).
 Please note that `name`, `x`, and `y` values are calculated independently by RadialMouseMenu, so you should not bother adding them for individual elements inside your item, other than your item's main name itself.
 
-## create_item(data)
-`RadialMouseMenu:create_item(data)`
+#### Argument `skip_refresh`: type bool.
 
-Argument `data`: type table. See [Usage] for a more detailed example.
+If false or nil, the menu's items will be refreshed again via populate_items(). Else, populate_items() will not be called. It is recommended to use skip_refresh if you are adding multiple items at a time, and allowing refresh on the last item in your menu.
+
+## create_item(data,skip_refresh)
+
+#### Argument `data`: type table. See [Usage] for a more detailed example.
 
 Where `add_item()` is used for the thorough and absolute description of an item, `create_item()` should be used when you want an item with mostly default values (size, width, alpha, layer), but with some custom values of your own. 
 
@@ -100,25 +102,28 @@ Newly created items are automatically added to the RadialMouseMenu object; no va
 
 `create_item()` operates on a "whitelist" basis: that is, only certain parameters from your `data` argument are allowed; the rest are discarded. If you are a more advanced Lua user, you should use `add_item()`.
 
-## get_item()
-`RadialMouseMenu:get_item(index)`
+#### Argument `skip_refresh`: type bool.
 
-Argument `index`: type integer.
+If false or nil, the menu's items will be refreshed again via populate_items(). Else, populate_items() will not be called. It is recommended to use skip_refresh if you are adding multiple items at a time, and allowing refresh on the last item in your menu.
+
+## get_item()
+
+#### Argument `index`: type integer.
 Returns the item data (table) of the indicated index.
 
+## get_name()
+Returns the name of the menu, as provided in the constructor.
+
 ## reset_items()
-`RadialMouseMenu:reset_items()`
 
 Removes all items' UI Panels from your RadialMouseMenu object. 
 However, your items' original data is untouched. This is useful if you need to dynamically change individual attributes of an item after the menu is loaded or used, and update your menu object.
 
 ## clear_items()
-`RadialMouseMenu:clear_items()`
 
 Removes all items' UI panels from your RadialMouseMenu object, as well as removing all of the selectable items within that object.
 
 ## populate_items()
-`RadialMouseMenu:populate_items()`
 
 Reads the item data within your RadialMouseMenu object and creates and aligns its UI objects accordingly. 
 This is called once automatically, during `init()`. If you need to make changes to your RadialMouseMenu object after you have created it, you will need to call this function again in order for any visual changes to take place. In such a case, it is recommended to use `clear_items()` beforehand.
